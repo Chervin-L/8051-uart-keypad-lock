@@ -5,7 +5,7 @@
 This course project combines a six-digit keypad lock, temperature monitoring, ultrasonic ranging and voice prompts. **V1** runs all four functions on one MCU. **V2** checks the passcode on a separate keypad board. When the code is correct, the monitoring board receives a UART message, updates the LEDs and plays the “Correct” prompt.
 
 > [!NOTE]
-> Both MCUs have limited timers and other resources. With several functions running at once, resource conflicts frequently disrupt UART communication. This project is intended for coursework only.
+> Both MCUs have limited timers and other resources. With several functions running at once, resource conflicts sometimes disrupt UART communication. This project can be used for personal practice in embedded programming and soldering.
 
 ## Demo video
 
