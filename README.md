@@ -7,15 +7,9 @@ This course project combines a six-digit keypad lock, temperature monitoring, ul
 > [!NOTE]
 > Both MCUs have limited timers and other resources. With several functions running at once, resource conflicts frequently disrupt UART communication. This project is intended for coursework only.
 
-## Demo videos
-
-Bilingual V2 demo
+## Demo video
 
 https://github.com/user-attachments/assets/7981c96d-2e3f-42aa-b32e-fd6bec32edfd
-
-Original recording
-
-https://github.com/user-attachments/assets/392e7ba6-1583-46a6-8a57-10a6730e329f
 
 | V1 · Single MCU | V2 · Two MCUs over UART |
 | --- | --- |
@@ -31,7 +25,7 @@ https://github.com/user-attachments/assets/392e7ba6-1583-46a6-8a57-10a6730e329f
 
 | Front, rear and parts list | Startup, temperature and ranging screens |
 | :---: | :---: |
-| ![V1 assembly, soldering and parts list](./docs/v1/51prototype.jpg) | ![The LCD showing startup, four temperatures and the combined ranging screen](./docs/v1/hardware_running.jpg) |
+| ![V1 assembly, soldering and parts list](./pic/v1/51prototype.jpg) | ![The LCD showing startup, four temperatures and the combined ranging screen](./pic/v1/hardware_running.jpg) |
 
 The LCD masks each digit with an asterisk. A 74HC595 drives LEDs that count the digits entered. Three incorrect attempts trigger a repeating alarm. A valid code opens the four-channel display. In the ranging photo, the top row shows the mean of the other two probes (**23.4 °C**) and the bottom row shows the distance (**0.05 m**).
 
@@ -39,7 +33,7 @@ The LCD masks each digit with an asterisk. A 74HC595 drives LEDs that count the 
 
 | Water temperature | Ultrasonic ranging |
 | :---: | :---: |
-| ![Water temperature reading of 19.0 °C](./docs/v1/temperature_test.jpg) | ![Ultrasonic distance reading in meters](./docs/v1/distance_test.jpg) |
+| ![Water temperature reading of 19.0 °C](./pic/v1/temperature_test.jpg) | ![Ultrasonic distance reading in meters](./pic/v1/distance_test.jpg) |
 
 These photographs show separate tests. The complete V1 system shown above combines mean temperature and distance on one screen.
 
@@ -59,7 +53,7 @@ Key numbers come from [the scanner](./v1-single-mcu/132.c#L564). K1 and K2 follo
 
 | Proteus before and after startup | Individual DS18B20 ROM IDs |
 | :---: | :---: |
-| <img src="./docs/v1/simulation.jpg" height="400" alt="Proteus circuit and LCD before and after startup"> | <img src="./docs/v1/probe-id_ds18b20.jpg" height="400" alt="Five DS18B20 ROM IDs on the LCD"> |
+| <img src="./pic/v1/simulation.jpg" height="400" alt="Proteus circuit and LCD before and after startup"> | <img src="./pic/v1/probe-id_ds18b20.jpg" height="400" alt="Five DS18B20 ROM IDs on the LCD"> |
 
 The left image shows the LCD at startup. The right image records five probe IDs. The firmware expects six. Connect one probe at a time and record its ROM ID in the byte order used by the [address table](./v1-single-mcu/132.c#L15).
 
@@ -87,19 +81,19 @@ Compared with V1, V2 adds **an STC15F2K60S2 keypad board, a second LCD1602 and a
 
 [Dual-MCU Proteus circuit](./v2-dual-mcu/simulation/LCDShow.pdsprj)
 
-The bilingual demo and the original recording are shown in [Demo videos](#demo-videos).
+The bilingual demo is shown in [Demo video](#demo-video).
 
 The video covers the startup prompt at **00:53**, water temperature at **01:21**, ranging at **01:33**, passcode entry at **02:03** and a passcode change at **02:36**.
 
 ### Program flow and Proteus simulation
 
-![V2 program flow showing the monitor polling the UART and the keypad checking a passcode and sending a result](./docs/v2/program-flow-en.svg)
+![V2 program flow showing the monitor polling the UART and the keypad checking a passcode and sending a result](./pic/v2/program-flow-en.svg)
 
 **Figure 3.1. Dual-board program flow.** This diagram follows the current firmware. Solid lines show control flow on each board. The dashed green arrow shows the UART transfer. A valid passcode sends `0x07` to the monitor before the keypad waits for key `13` to change the code. Three consecutive incorrect entries trigger a continuous alarm.
 
 The monitor handles two external interrupts. [K1 / INT0](./v2-dual-mcu/串口通信/twos.c#L572) displays and announces the water temperature on channel C. [K2 / INT1](./v2-dual-mcu/串口通信/twos.c#L614) starts continuous ranging until reset. The button labels follow the firmware and differ from the original report.
 
-![Course report Fig. 3.2 showing three probes on the left, the keypad on the right and two LCDs](./docs/v2/proteus-uart.png)
+![Course report Fig. 3.2 showing three probes on the left, the keypad on the right and two LCDs](./pic/v2/proteus-uart.png)
 
 **Figure 3.2. Dual-MCU Proteus circuit.** The added controller on the right drives its own LCD and scans the matrix keypad. The sensor circuit remains on the left. Each simulated DS18B20 ROM ID must match its firmware entry. The report’s simulation omitted the JQ8900 and WT588D modules. The hardware video demonstrates the voice prompts.
 
@@ -107,8 +101,8 @@ The monitor handles two external interrupts. [K1 / INT0](./v2-dual-mcu/串口通
 
 | Keypad · STC15F2K60S2 | Monitor · STC89C52RC |
 | :---: | :---: |
-| ![Matrix keypad, LCD and controller](./docs/v2/15__keypad.jpg) | ![Ultrasonic sensor, LCD and probe wiring](./docs/v1/51monitor.jpg) |
-| ![Keypad solder joints and LCD wiring](./docs/v2/15__keypad_back.jpg) | ![Rear wiring of the monitoring board](./docs/v1/51monitor-back.jpg) |
+| ![Matrix keypad, LCD and controller](./pic/v2/15__keypad.jpg) | ![Ultrasonic sensor, LCD and probe wiring](./pic/v1/51monitor.jpg) |
+| ![Keypad solder joints and LCD wiring](./pic/v2/15__keypad_back.jpg) | ![Rear wiring of the monitoring board](./pic/v1/51monitor-back.jpg) |
 | [Keil project](./v2-dual-mcu/串口通信/two.uvproj) · [Verification and UART transmission](./v2-dual-mcu/串口通信/two15.c) | [Keil project](./v2-dual-mcu/串口通信/twos.uvproj) · [UART reception and sensing](./v2-dual-mcu/串口通信/twos.c) |
 
 ### Passcode verification and UART feedback

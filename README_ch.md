@@ -9,13 +9,7 @@
 
 ## 演示视频
 
-V2 中英字幕演示
-
 https://github.com/user-attachments/assets/7981c96d-2e3f-42aa-b32e-fd6bec32edfd
-
-原声视频
-
-https://github.com/user-attachments/assets/392e7ba6-1583-46a6-8a57-10a6730e329f
 
 | V1 · 单片机集成版 | V2 · 双单片机协作版 |
 | :--- | :--- |
@@ -31,7 +25,7 @@ https://github.com/user-attachments/assets/392e7ba6-1583-46a6-8a57-10a6730e329f
 
 | 原型正反面与元件清单 | 开机、四路测温与测距页面 |
 | :---: | :---: |
-| ![V1 原型正面、背面焊接及元件清单](./docs/v1/51prototype.jpg) | ![V1 液晶屏的欢迎页、四路温度与测距读数](./docs/v1/hardware_running.jpg) |
+| ![V1 原型正面、背面焊接及元件清单](./pic/v1/51prototype.jpg) | ![V1 液晶屏的欢迎页、四路温度与测距读数](./pic/v1/hardware_running.jpg) |
 
 输入密码时，LCD 用星号遮蔽数字，74HC595 驱动 LED 指示已输入的位数。连续三次输错后，程序进入循环报警。验证通过后，主屏同时显示四路温度。切换到测距页，图中上行的 **23.4 ℃** 是另外两支探头的均温，下行的 **0.05 m** 是当时测得的距离。
 
@@ -39,7 +33,7 @@ https://github.com/user-attachments/assets/392e7ba6-1583-46a6-8a57-10a6730e329f
 
 | 水温测试 | 超声波测距测试 |
 | :---: | :---: |
-| ![水温测试，液晶屏显示 19.0 ℃](./docs/v1/temperature_test.jpg) | ![超声波测距测试，液晶屏以米显示距离](./docs/v1/distance_test.jpg) |
+| ![水温测试，液晶屏显示 19.0 ℃](./pic/v1/temperature_test.jpg) | ![超声波测距测试，液晶屏以米显示距离](./pic/v1/distance_test.jpg) |
 
 两张照片分别记录单项测试。上方的整机运行图展示了 V1 固件将均温和距离放在同一屏的效果。
 
@@ -59,7 +53,7 @@ https://github.com/user-attachments/assets/392e7ba6-1583-46a6-8a57-10a6730e329f
 
 | Proteus 启动前后 | DS18B20 逐支读码 |
 | :---: | :---: |
-| <img src="./docs/v1/simulation.jpg" height="400" alt="Proteus 启动前后电路与 LCD 状态对照"> | <img src="./docs/v1/probe-id_ds18b20.jpg" height="400" alt="五支 DS18B20 的 ROM 序列号"> |
+| <img src="./pic/v1/simulation.jpg" height="400" alt="Proteus 启动前后电路与 LCD 状态对照"> | <img src="./pic/v1/probe-id_ds18b20.jpg" height="400" alt="五支 DS18B20 的 ROM 序列号"> |
 
 左图可对照仿真启动前后的 LCD 状态。右图记录了五支探头的 ROM 地址，主程序配置了六组。复现时先逐支接入探头并记录地址，再按程序要求的字节顺序填写[地址数组](./v1-single-mcu/132.c#L15)。
 
@@ -87,19 +81,19 @@ https://github.com/user-attachments/assets/392e7ba6-1583-46a6-8a57-10a6730e329f
 
 [Proteus 双机电路](./v2-dual-mcu/simulation/LCDShow.pdsprj)
 
-中英字幕演示和原声视频见上方[演示视频](#演示视频)。
+中英字幕演示见上方[演示视频](#演示视频)。
 
 视频中，**00:53** 可听到开机提示音，**01:21** 播报水温，**01:33** 开始测距，**02:03** 开始输入密码，**02:36** 进入修改密码的演示。
 
 ### 程序流程与 Proteus 仿真
 
-![V2 双板程序流程，监测板刷新温度并接收串口数据，密码板验证密码并发送结果](./docs/v2/program-flow-zh.svg)
+![V2 双板程序流程，监测板刷新温度并接收串口数据，密码板验证密码并发送结果](./pic/v2/program-flow-zh.svg)
 
 **图 3.1　双板程序流程。** 本图依据当前固件重绘。实线表示板内执行顺序，绿色虚线表示 UART 数据传输。密码正确时，密码板先发送 `0x07`，随后等待改密键 `13`。连续三次输错密码会触发持续报警。
 
 监测板通过两个外部中断响应按键。[K1 / INT0](./v2-dual-mcu/串口通信/twos.c#L572) 显示并播报 C 路水温，[K2 / INT1](./v2-dual-mcu/串口通信/twos.c#L614) 启动连续测距，复位后返回主界面。按键编号沿用固件定义，与论文原图略有不同。
 
-![课程设计论文图 3.2，左侧为三支探头和监测控制器，右侧为矩阵键盘与密码控制器，上方为两块 LCD](./docs/v2/proteus-uart.png)
+![课程设计论文图 3.2，左侧为三支探头和监测控制器，右侧为矩阵键盘与密码控制器，上方为两块 LCD](./pic/v2/proteus-uart.png)
 
 **图 3.2　Proteus 双机电路。** 与 V1 的单控制器电路相比，右侧新增控制器和显示屏，矩阵键盘接到该控制器。左侧保留传感器采集电路。仿真时，三支 DS18B20 的 ROM 地址需与固件配置一致。论文中的仿真未配置 JQ8900 和 WT588D，语音效果见实物视频。
 
@@ -107,8 +101,8 @@ https://github.com/user-attachments/assets/392e7ba6-1583-46a6-8a57-10a6730e329f
 
 | 密码板 · STC15F2K60S2 | 监测板 · STC89C52RC |
 | :---: | :---: |
-| ![密码板正面，包含矩阵键盘、LCD 和主控](./docs/v2/15__keypad.jpg) | ![监测板正面，包含超声波模块、液晶屏和探头接线](./docs/v1/51monitor.jpg) |
-| ![密码板背面的矩阵键盘焊点和液晶排线](./docs/v2/15__keypad_back.jpg) | ![监测板背面的焊接与飞线](./docs/v1/51monitor-back.jpg) |
+| ![密码板正面，包含矩阵键盘、LCD 和主控](./pic/v2/15__keypad.jpg) | ![监测板正面，包含超声波模块、液晶屏和探头接线](./pic/v1/51monitor.jpg) |
+| ![密码板背面的矩阵键盘焊点和液晶排线](./pic/v2/15__keypad_back.jpg) | ![监测板背面的焊接与飞线](./pic/v1/51monitor-back.jpg) |
 | [Keil 工程](./v2-dual-mcu/串口通信/two.uvproj) · [密码验证与串口发送](./v2-dual-mcu/串口通信/two15.c) | [Keil 工程](./v2-dual-mcu/串口通信/twos.uvproj) · [串口接收与监测](./v2-dual-mcu/串口通信/twos.c) |
 
 ### 密码验证与串口反馈
