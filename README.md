@@ -1,8 +1,8 @@
-# 8051 Keypad Lock, Temperature Monitor and Voice Readout
+# 8051 Keypad Lock: STC89 and STC15 over UART
 
 [简体中文](./README_ch.md) · [V1 firmware](./v1-single-mcu/) · [V2 firmware](./v2-dual-mcu/串口通信/)
 
-This course project combines a six-digit keypad lock, temperature monitoring, ultrasonic ranging and voice prompts. **V1** runs all four functions on one MCU. **V2** checks the passcode on a separate keypad board. When the code is correct, the monitoring board receives a UART message, updates the LEDs and plays the “Correct” prompt.
+This project combines a six-digit keypad lock, multiple temperature probes, one ultrasonic range sensor, voice prompts and LED indicators. **V1** runs on a single STC89C52RC. In **V2**, the STC15F2K60S2 keypad board checks the passcode and sends the result over UART. On success, the STC89C52RC updates the LEDs and plays the “Correct” prompt.
 
 > [!NOTE]
 > Both MCUs have limited timers and other resources. With several functions running at once, resource conflicts sometimes disrupt UART communication. This project can be used for personal practice in embedded programming and soldering.
