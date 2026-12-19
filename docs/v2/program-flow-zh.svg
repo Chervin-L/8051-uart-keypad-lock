@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="760" viewBox="0 0 1160 760" font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle"><title>V2 双单片机程序流程</title><rect width="1160" height="760" fill="white"/>
+<rect x="8" y="12" width="554" height="736" rx="16" fill="#f5f8fb" stroke="#d8e2ea" stroke-width="2"/>
+<rect x="21" y="21" width="528" height="48" rx="9" fill="#007367" stroke="none" stroke-width="2"/>
+<text x="285" y="53.16" font-size="24" font-weight="600" fill="white">监测板   ·   STC89C52RC</text>
+<rect x="588" y="12" width="554" height="736" rx="16" fill="#f5f8fb" stroke="#d8e2ea" stroke-width="2"/>
+<rect x="601" y="21" width="528" height="48" rx="9" fill="#215a96" stroke="none" stroke-width="2"/>
+<text x="865" y="53.16" font-size="24" font-weight="600" fill="white">密码板   ·   STC15F2K60S2</text>
+<rect x="141" y="96" width="268" height="56" rx="28" fill="#fff" stroke="#007367" stroke-width="2"/>
+<text x="275" y="131.14" font-size="21" font-weight="600" fill="#007367">上电初始化</text>
+<polyline points="275,152 275,176" fill="none" stroke="#425b70" stroke-width="2.5" /><polygon points="275,183 281,172 269,172" fill="#425b70"/>
+<polyline points="275,239 275,270" fill="none" stroke="#425b70" stroke-width="2.5" /><polygon points="275,277 281,266 269,266" fill="#425b70"/>
+<polyline points="275,377 275,414" fill="none" stroke="#425b70" stroke-width="2.5" /><polygon points="275,421 281,410 269,410" fill="#425b70"/>
+<text x="305" y="404.12" font-size="18" font-weight="600" fill="#007367">是</text>
+<rect x="654" y="96" width="268" height="56" rx="28" fill="#fff" stroke="#215a96" stroke-width="2"/>
+<text x="788" y="131.14" font-size="21" font-weight="600" fill="#215a96">上电初始化</text>
+<polyline points="788,152 788,176" fill="none" stroke="#425b70" stroke-width="2.5" /><polygon points="788,183 794,172 782,172" fill="#425b70"/>
+<polyline points="788,239 788,270" fill="none" stroke="#425b70" stroke-width="2.5" /><polygon points="788,277 794,266 782,266" fill="#425b70"/>
+<polyline points="788,377 788,414" fill="none" stroke="#425b70" stroke-width="2.5" /><polygon points="788,421 794,410 782,410" fill="#425b70"/>
+<text x="818" y="404.12" font-size="18" font-weight="600" fill="#007367">是</text>
+<rect x="107" y="183" width="336" height="56" rx="8" fill="#fff" stroke="#425b70" stroke-width="2"/>
+<text x="275" y="218.14" font-size="21" font-weight="600" fill="#425b70">刷新 A、B 两路温度</text>
+<polygon points="275,277 455,327 275,377 95,327" stroke="#425b70" stroke-width="2" fill="white"/>
+<text x="275" y="333.8" font-size="20" font-weight="600" fill="#18334a">串口收到数据？</text>
+<rect x="107" y="421" width="336" height="56" rx="8" fill="#e1f4f0" stroke="#007367" stroke-width="2"/>
+<text x="275" y="456.14" font-size="21" font-weight="600" fill="#007367">更新 LED 并播放对应语音</text>
+<polyline points="107,449 53,449 53,211 100,211" fill="none" stroke="#425b70" stroke-width="2.5" /><polygon points="107,211 96,217 96,205" fill="#425b70"/>
+<polyline points="95,327 60,327" fill="none" stroke="#425b70" stroke-width="2.5" /><polygon points="53,327 64,321 64,333" fill="#425b70"/>
+<circle cx="53" cy="327" r="4" fill="#425b70"/>
+<text x="75" y="314.78" font-size="17" font-weight="400" fill="#18334a">否</text>
+<rect x="637" y="183" width="302" height="56" rx="8" fill="#fff" stroke="#425b70" stroke-width="2"/>
+<text x="788" y="218.14" font-size="21" font-weight="600" fill="#425b70">输入六位密码</text>
+<polygon points="788,277 924,327 788,377 652,327" stroke="#425b70" stroke-width="2" fill="white"/>
+<text x="788" y="333.8" font-size="20" font-weight="600" fill="#18334a">密码正确？</text>
+<rect x="637" y="421" width="302" height="56" rx="8" fill="#e6f0fc" stroke="#215a96" stroke-width="2"/>
+<text x="788" y="456.14" font-size="21" font-weight="600" fill="#215a96">发送验证结果 0x07</text>
+<polyline points="637,449 508,449 508,327 462,327" fill="none" stroke="#007367" stroke-width="2.5" stroke-dasharray="8 5" stroke-dashoffset="0"/><polygon points="455,327 466,321 466,333" fill="#007367"/>
+<rect x="538" y="410" width="74" height="30" rx="6" fill="#ffffff" stroke="#c2dcd9" stroke-width="2"/>
+<text x="575" y="431.46" font-size="19" font-weight="700" fill="#007367">UART</text>
+<polygon points="1045,277 1133,327 1045,377 957,327" stroke="#425b70" stroke-width="2" fill="white"/>
+<text x="1045" y="333.8" font-size="20" font-weight="600" fill="#18334a">错三次？</text>
+<polyline points="924,327 950,327" fill="none" stroke="#425b70" stroke-width="2.5" /><polygon points="957,327 946,333 946,321" fill="#425b70"/>
+<text x="940" y="313.78" font-size="17" font-weight="400" fill="#18334a">否</text>
+<rect x="962" y="421" width="166" height="56" rx="8" fill="#fff1ec" stroke="#983d23" stroke-width="2"/>
+<text x="1045" y="456.14" font-size="21" font-weight="600" fill="#983d23">持续报警</text>
+<polyline points="1045,377 1045,414" fill="none" stroke="#425b70" stroke-width="2.5" /><polygon points="1045,421 1051,410 1039,410" fill="#425b70"/>
+<text x="1074" y="404.12" font-size="18" font-weight="400" fill="#18334a">是</text>
+<polyline points="1045,277 1045,211 946,211" fill="none" stroke="#425b70" stroke-width="2.5" /><polygon points="939,211 950,205 950,217" fill="#425b70"/>
+<text x="993" y="196.78" font-size="17" font-weight="400" fill="#18334a">否，重试</text>
+<text x="284" y="542.48" font-size="22" font-weight="700" fill="#007367">监测板外部中断</text>
+<rect x="34" y="556" width="502" height="76" rx="9" fill="#fff" stroke="#c2dcd9" stroke-width="2"/>
+<text x="285" y="585.46" font-size="19" font-weight="700" fill="#007367">K1 / INT0</text>
+<text x="285" y="614.8" font-size="20" font-weight="400" fill="#18334a">显示并播报 C 路水温</text>
+<rect x="34" y="646" width="502" height="76" rx="9" fill="#fff" stroke="#c2dcd9" stroke-width="2"/>
+<text x="285" y="675.46" font-size="19" font-weight="700" fill="#007367">K2 / INT1</text>
+<text x="285" y="704.8" font-size="20" font-weight="400" fill="#18334a">连续测距，复位后退出</text>
+<rect x="637" y="518" width="302" height="56" rx="8" fill="#fff" stroke="#425b70" stroke-width="2"/>
+<text x="788" y="553.14" font-size="21" font-weight="600" fill="#425b70">等待改密键 13</text>
+<polyline points="788,477 788,511" fill="none" stroke="#425b70" stroke-width="2.5" /><polygon points="788,518 794,507 782,507" fill="#425b70"/>
+<rect x="637" y="598" width="302" height="56" rx="8" fill="#fff" stroke="#425b70" stroke-width="2"/>
+<text x="788" y="633.14" font-size="21" font-weight="600" fill="#425b70">输入并确认新密码</text>
+<polyline points="788,574 788,591" fill="none" stroke="#425b70" stroke-width="2.5" /><polygon points="788,598 794,587 782,587" fill="#425b70"/>
+<rect x="637" y="678" width="302" height="56" rx="8" fill="#fff" stroke="#425b70" stroke-width="2"/>
+<text x="788" y="713.14" font-size="21" font-weight="600" fill="#425b70">显示结果，重新初始化</text>
+<polyline points="788,654 788,671" fill="none" stroke="#425b70" stroke-width="2.5" /><polygon points="788,678 794,667 782,667" fill="#425b70"/>
+</svg>

@@ -1,0 +1,11 @@
+*.c -text
+*.uvproj -text
+*.pdsprj binary
+*.winproj binary
+*.bin binary
+*.jpg binary
+*.wav binary
+*.mp3 binary
+*.mp4 binary
+*.pdf binary
+*.md text eol=lf

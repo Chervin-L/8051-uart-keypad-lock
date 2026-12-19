@@ -1,0 +1,14 @@
+# Keil build products and local settings
+Objects/
+Listings/
+DebugConfig/
+*.uvguix.*
+*.uvopt
+*.uvoptx
+*.plg
+*.bak
+*.pdsprj.*
+*.workspace
+~$*
+Thumbs.db
+.DS_Store
