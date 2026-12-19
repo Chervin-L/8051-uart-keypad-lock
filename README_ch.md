@@ -9,7 +9,7 @@
 
 ## 演示视频
 
-https://github.com/user-attachments/assets/7981c96d-2e3f-42aa-b32e-fd6bec32edfd
+https://github.com/user-attachments/assets/89abb9c6-7588-431c-8012-8968c7eef9e0
 
 | V1 · 单片机集成版 | V2 · 双单片机协作版 |
 | :--- | :--- |

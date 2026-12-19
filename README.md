@@ -9,7 +9,7 @@ This course project combines a six-digit keypad lock, temperature monitoring, ul
 
 ## Demo video
 
-https://github.com/user-attachments/assets/7981c96d-2e3f-42aa-b32e-fd6bec32edfd
+https://github.com/user-attachments/assets/89abb9c6-7588-431c-8012-8968c7eef9e0
 
 | V1 · Single MCU | V2 · Two MCUs over UART |
 | --- | --- |
