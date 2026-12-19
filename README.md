@@ -1,11 +1,21 @@
 # 8051 Keypad Lock, Temperature Monitor and Voice Readout
 
-[简体中文](./README_ch.md) · [Bilingual V2 demo](./media/v2-demo.zh-en.mp4) · [V1 firmware](./v1-single-mcu/) · [V2 firmware](./v2-dual-mcu/串口通信/)
+[简体中文](./README_ch.md) · [V1 firmware](./v1-single-mcu/) · [V2 firmware](./v2-dual-mcu/串口通信/)
 
 This course project combines a six-digit keypad lock, temperature monitoring, ultrasonic ranging and voice prompts. **V1** runs all four functions on one MCU. **V2** checks the passcode on a separate keypad board. When the code is correct, the monitoring board receives a UART message, updates the LEDs and plays the “Correct” prompt.
 
 > [!NOTE]
 > Both MCUs have limited timers and other resources. With several functions running at once, resource conflicts frequently disrupt UART communication. This project is intended for coursework only.
+
+## Demo videos
+
+Bilingual V2 demo
+
+https://github.com/user-attachments/assets/7981c96d-2e3f-42aa-b32e-fd6bec32edfd
+
+Original recording
+
+https://github.com/user-attachments/assets/392e7ba6-1583-46a6-8a57-10a6730e329f
 
 | V1 · Single MCU | V2 · Two MCUs over UART |
 | --- | --- |
@@ -75,7 +85,9 @@ For example, the third screen reads `DC3C01F096F67428`. Reversing the byte order
 
 Compared with V1, V2 adds **an STC15F2K60S2 keypad board, a second LCD1602 and a UART link**. The keypad board handles entry, verification and passcode changes while the monitor continues to display temperatures. V2 uses three probes instead of six. Channels A and B remain visible, and channel C provides the water temperature for display and voice readout.
 
-[Bilingual demo](./media/v2-demo.zh-en.mp4) · [Original recording](./media/v2-demo.mp4) · [Dual-MCU Proteus circuit](./v2-dual-mcu/simulation/LCDShow.pdsprj)
+[Dual-MCU Proteus circuit](./v2-dual-mcu/simulation/LCDShow.pdsprj)
+
+The bilingual demo and the original recording are shown in [Demo videos](#demo-videos).
 
 The video covers the startup prompt at **00:53**, water temperature at **01:21**, ranging at **01:33**, passcode entry at **02:03** and a passcode change at **02:36**.
 
